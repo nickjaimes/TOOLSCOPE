@@ -1,0 +1,127 @@
+{
+  "engine": "rapidocr-onnxruntime (RapidOCR)",
+  "generated": "2026-12-14T20:47:41.845990+00:00",
+  "note": "Real OCR output from the sample images in this folder. The demo reads this saved output by default so it runs with the standard library only; --ocr re-runs live.",
+  "images": {
+    "notice.png": {
+      "blocks": [
+        {
+          "text": "COMMUNITYMEETING",
+          "bbox": [
+            86,
+            98,
+            932,
+            153
+          ],
+          "confidence": 0.9915
+        },
+        {
+          "text": "Saturday Community Hall",
+          "bbox": [
+            80,
+            237,
+            788,
+            304
+          ],
+          "confidence": 0.9805
+        },
+        {
+          "text": "Meeting fee: 450 yen per person",
+          "bbox": [
+            82,
+            389,
+            1005,
+            455
+          ],
+          "confidence": 0.9994
+        },
+        {
+          "text": "Doors open 9:30",
+          "bbox": [
+            79,
+            539,
+            540,
+            603
+          ],
+          "confidence": 0.9704
+        },
+        {
+          "text": "Bring a notebook",
+          "bbox": [
+            83,
+            690,
+            552,
+            749
+          ],
+          "confidence": 0.9988
+        }
+      ],
+      "text": "COMMUNITYMEETING\nSaturday Community Hall\nMeeting fee: 450 yen per person\nDoors open 9:30\nBring a notebook"
+    },
+    "chart.png": {
+      "blocks": [
+        {
+          "text": "RAINFALL CHART",
+          "bbox": [
+            62,
+            51,
+            511,
+            90
+          ],
+          "confidence": 0.9702
+        },
+        {
+          "text": "Monthly rainfall mm",
+          "bbox": [
+            61,
+            122,
+            389,
+            156
+          ],
+          "confidence": 0.9741
+        },
+        {
+          "text": "Jan 60",
+          "bbox": [
+            59,
+            206,
+            200,
+            244
+          ],
+          "confidence": 0.9311
+        },
+        {
+          "text": "Feb 45",
+          "bbox": [
+            59,
+            305,
+            202,
+            345
+          ],
+          "confidence": 0.9672
+        },
+        {
+          "text": "Mar 80",
+          "bbox": [
+            61,
+            407,
+            200,
+            445
+          ],
+          "confidence": 0.942
+        },
+        {
+          "text": "Apr 120",
+          "bbox": [
+            58,
+            504,
+            223,
+            552
+          ],
+          "confidence": 0.9371
+        }
+      ],
+      "text": "RAINFALL CHART\nMonthly rainfall mm\nJan 60\nFeb 45\nMar 80\nApr 120"
+    }
+  }
+}
