@@ -35,3 +35,52 @@ honoured before any use of upstream material):
 - Tasks are limited to what the four honest tools can truly do.
 
 *Plan written Dec 15, 2026. Status remains: foundation — not yet built.*
+
+---
+
+## True results — Dec 15, 2026
+
+Built locally and tested for real on Dec 15, 2026. Status is now
+**Demonstration — small scale**, only as far as these runs prove.
+Full output: `docs/DEMO-RESULTS.md`.
+
+What was built (our own code, no upstream code copied):
+
+- A rule-guided planner (hand-written rules, NOT an LLM) over a fixed
+  toolbox of four tools: `ocr_read` (saved RapidOCR output by default,
+  optional live `--ocr` re-run), `retrieve` (TF-IDF over two short library
+  documents, pattern adapted from our Wave 1 RAG-ANYTHING),
+  `caption_lookup` (human-written captions in `library/images.json`, not
+  vision-model output), and `calculator` (AST-based, no `eval()`).
+- Two original sample images drawn with Pillow (a community-meeting notice
+  and a rainfall bar chart), OCR'd once for real with RapidOCR; the saved
+  output ships in `samples/ocr_outputs.json` so the demo runs
+  standard-library-only.
+- Every run prints a step log (step, tool, why chosen, input, output),
+  saves it as JSON + readable text, and composes a final answer citing
+  the tool outputs. Later steps use numbers earlier tools actually found.
+
+Evidence (exceeds the plan's "at least 3 tasks"):
+
+- **8/8 prepared tasks passed** (`python3 run_demo.py`): exact expected
+  tool sequence, expected words/numbers in the answer, and step log saved
+  as JSON + text, for every task. Sequences proved:
+  `ocr_read -> calculator` (450 x 12 = 5400),
+  `caption_lookup -> retrieve`, `ocr_read -> retrieve`,
+  `caption_lookup -> ocr_read -> calculator` (450 x 8 = 3600),
+  `retrieve -> calculator` (twice; 3 x 400 + 200 = 1400 and
+  3000 x 3 = 9000 from a library figure), `ocr_read` alone (highest
+  chart number 120), and one honest-refusal task ("book a flight" is not
+  in the fixed toolbox).
+- **4/4 calculator safety checks passed** (code injection, huge exponent,
+  and division by zero refused).
+- **Real OCR:** notice 5 blocks, chart 6 blocks, all numbers correct
+  (450 yen; 60/45/80/120). A live `--ocr` re-run of the first task also
+  produced 450 x 12 = 5400. Honest warts: the title read as
+  "COMMUNITYMEETING", and trial renders of a "500 yen" fee were misread
+  as "5o0", so the sample fee is 450 yen.
+
+Honest ceilings, unchanged from the plan: rule-guided planner, not an
+LLM; fixed small toolbox; human-written captions; OCR on clean rendered
+samples only; word-matching retrieval. Tasks outside the toolbox are
+refused plainly, never faked.
